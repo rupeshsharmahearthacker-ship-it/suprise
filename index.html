@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Moti ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    font-family:"Segoe UI",Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+body{
+    background:linear-gradient(135deg,#fff,#ffe5ed,#fff);
+    color:#5a1730;
+}
+
+.page{
+    min-height:100vh;
+    width:100%;
+    display:none;
+    position:relative;
+    padding:30px 18px;
+    overflow:hidden;
+}
+
+.page.active{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:pageIn .8s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.container{
+    width:min(650px,94vw);
+    text-align:center;
+    position:relative;
+    z-index:5;
+}
+
+.glass{
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:30px;
+    padding:35px 25px;
+    box-shadow:0 20px 60px rgba(220,60,110,.18);
+}
+
+h1{
+    font-size:clamp(32px,8vw,62px);
+    color:#c9184a;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#c9184a;
+    font-size:clamp(25px,6vw,42px);
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+.small{
+    font-size:14px;
+    opacity:.7;
+}
+
+.btn{
+    border:none;
+    padding:15px 28px;
+    margin:10px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff477e,#c9184a);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(201,24,74,.25);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+.option-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-top:25px;
+}
+
+.option{
+    border:2px solid #ffc0d1;
+    background:white;
+    border-radius:20px;
+    padding:20px 12px;
+    color:#851d3e;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.option:hover{
+    background:#fff0f5;
+    transform:translateY(-4px);
+    border-color:#ff477e;
+}
+
+.option.selected{
+    background:#ffe0ea;
+    border-color:#c9184a;
+    box-shadow:0 0 20px rgba(201,24,74,.2);
+}
+
+.back{
+    background:white;
+    color:#c9184a;
+    border:1px solid #ffb0c4;
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    z-index:1;
+    pointer-events:none;
+    animation:floatHeart linear forwards;
+}
+
+@keyframes floatHeart{
+    0%{
+        transform:translateY(0) scale(.4) rotate(0);
+        opacity:0;
+    }
+    15%{opacity:1;}
+    100%{
+        transform:translateY(-115vh) scale(1.3) rotate(30deg);
+        opacity:0;
+    }
+}
+
+.pulse-heart{
+    font-size:80px;
+    animation:heartbeat 1.3s infinite;
+    margin-bottom:15px;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+}
+
+.arrow{
+    font-size:45px;
+    color:#c9184a;
+    animation:arrowBounce 1s infinite;
+}
+
+@keyframes arrowBounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(12px)}
+}
+
+.map{
+    margin:20px auto;
+    padding:20px;
+    background:#fff;
+    border-radius:20px;
+    border:2px solid #ffd0dc;
+    text-align:left;
+}
+
+.route{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:13px 0;
+}
+
+.dot{
+    width:15px;
+    height:15px;
+    background:#c9184a;
+    border-radius:50%;
+    flex:none;
+}
+
+.line{
+    width:3px;
+    height:28px;
+    background:#ff9db7;
+    margin-left:6px;
+}
+
+.route-text{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:2px solid #ffc0d1;
+    border-radius:15px;
+    outline:none;
+    font-size:17px;
+    margin:15px 0;
+    text-align:center;
+}
+
+input:focus{
+    border-color:#c9184a;
+}
+
+.love-box{
+    max-height:52vh;
+    overflow-y:auto;
+    padding:25px;
+    background:rgba(255,255,255,.8);
+    border-radius:25px;
+    text-align:center;
+    border:1px solid #ffd1dc;
+    box-shadow:inset 0 0 30px rgba(255,100,140,.08);
+}
+
+.love-box::-webkit-scrollbar{
+    width:7px;
+}
+
+.love-box::-webkit-scrollbar-thumb{
+    background:#ff7196;
+    border-radius:20px;
+}
+
+.love-line{
+    padding:18px 8px;
+    border-bottom:1px solid #ffd1dc;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.final-heart{
+    font-size:90px;
+    animation:heartbeat 1.2s infinite;
+}
+
+.balloon{
+    position:fixed;
+    bottom:-150px;
+    font-size:60px;
+    animation:balloonUp 6s linear infinite;
+    z-index:3;
+}
+
+@keyframes balloonUp{
+    from{
+        transform:translateY(0) rotate(-8deg);
+        opacity:0;
+    }
+    15%{opacity:1}
+    to{
+        transform:translateY(-120vh) rotate(8deg);
+        opacity:0;
+    }
+}
+
+.celebrate{
+    font-size:42px;
+    margin:15px 0;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:#ffe0e9;
+    color:#c9184a;
+    font-weight:bold;
+    margin:5px;
+}
+
+@media(max-width:550px){
+    .option-grid{
+        grid-template-columns:1fr;
+    }
+
+    .glass{
+        padding:28px 18px;
+    }
+
+    .btn{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+<div class="container">
+<div class="glass">
+
+<div class="pulse-heart">❤️</div>
+
+<h1>Hey Sweetheart ❤️</h1>
+
+<p>
+I made a little surprise just for you...
+<br>
+Because even when you're angry with me,
+you are still my favorite person. 🥺❤️
+</p>
+
+<br>
+
+<p><b>Please click below...</b></p>
+
+<div class="arrow">↓</div>
+
+<button class="btn" onclick="nextPage(2)">
+Open My Surprise 💗
+</button>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+<div class="container">
+<div class="glass">
+
+<h2>What should we do together? 💕</h2>
+
+<p>Choose one, my love.</p>
+
+<div class="option-grid">
+
+<button class="option" onclick="selectActivity('Dating with me')">
+❤️ Dating with me
+</button>
+
+<button class="option" onclick="selectActivity('Watching a film')">
+🎬 Watching a film
+</button>
+
+<button class="option" onclick="selectActivity('Travel')">
+✈️ Travel
+</button>
+
+<button class="option" onclick="selectActivity('Visiting temple')">
+🛕 Visiting temple
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+<div class="container">
+<div class="glass">
+
+<h2>Choose our date 💕</h2>
+
+<p>
+For: <b id="activityText"></b>
+</p>
+
+<div class="option-grid">
+
+<button class="option" onclick="selectDate('Upcoming Saturday')">
+🌸 Upcoming Saturday
+</button>
+
+<button class="option" onclick="selectDate('19th Saturday')">
+❤️ 19th Saturday
+</button>
+
+<button class="option" onclick="selectDate('27th Saturday')">
+💗 27th Saturday
+</button>
+
+<button class="option" onclick="selectDate('Our Anniversary Day')">
+💍 Our Anniversary Day
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+<div class="container">
+<div class="glass">
+
+<h2 id="placeTitle">Where should we go? ❤️</h2>
+
+<div id="placeOptions" class="option-grid"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+<div class="container">
+<div class="glass">
+
+<h2>Our little travel plan ✈️❤️</h2>
+
+<p>
+Tell me your dream travel destination
+or choose my suggested route.
+</p>
+
+<button class="option" onclick="chooseDestination('Tell me your travel destination')">
+💌 Tell me your travel destination
+</button>
+
+<div class="map">
+
+<h3 style="text-align:center;color:#c9184a;">
+Simple Route ❤️
+</h3>
+
+<div class="route">
+<div class="dot"></div>
+<div class="route-text">Dhalkhu, Kathmandu</div>
+</div>
+
+<div class="line"></div>
+
+<div class="route">
+<div class="dot"></div>
+<div class="route-text">Kalanki / Kathmandu Ring Road</div>
+</div>
+
+<div class="line"></div>
+
+<div class="route">
+<div class="dot"></div>
+<div class="route-text">Koteshwor</div>
+</div>
+
+<div class="line"></div>
+
+<div class="route">
+<div class="dot"></div>
+<div class="route-text">Jadibuti ❤️</div>
+</div>
+
+<br>
+
+<button class="btn" onclick="chooseDestination('Dhalkhu Kathmandu → Jadibuti')">
+Choose This Route ❤️
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+<div class="container">
+<div class="glass">
+
+<h2>What kind of food do you want? 😋❤️</h2>
+
+<p>Today, your choice is my order.</p>
+
+<div class="option-grid">
+
+<button class="option" onclick="selectFood('Fast Food')">
+🍔 Fast Food
+</button>
+
+<button class="option" onclick="selectFood('Junk Food')">
+🍟 Junk Food
+</button>
+
+<button class="option" onclick="selectFood('Thakali / Tandoori Food')">
+🍛 Thakali / Tandoori Food
+</button>
+
+<button class="option" onclick="selectFood('Healthy Food')">
+🥗 Healthy Food
+</button>
+
+<button class="option" onclick="selectFood('Fruits and Salads')">
+🍎 Fruits & Salads
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+<div class="container">
+<div class="glass">
+
+<h2>When should we enjoy it? ❤️</h2>
+
+<div class="option-grid">
+
+<button class="option" onclick="selectTime('Morning')">
+🌅 Morning
+</button>
+
+<button class="option" onclick="selectTime('Day')">
+☀️ Day
+</button>
+
+<button class="option" onclick="selectTime('Evening')">
+🌇 Evening
+</button>
+
+<button class="option" onclick="selectTime('Night')">
+🌙 Night
+</button>
+
+<button class="option" onclick="selectTime('All of them')">
+❤️ All of them
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 8 -->
+<section class="page" id="page8">
+<div class="container">
+<div class="glass">
+
+<h2>One Last Little Thing... ❤️</h2>
+
+<div class="love-box" id="loveBox">
+
+<div class="love-line">
+You are not just my wife, you are my favorite part of every day. ❤️
+</div>
+
+<div class="love-line">
+Even when you are angry with me, I still choose you. Every time. ❤️
+</div>
+
+<div class="love-line">
+Your smile can make my worst day feel beautiful.
+</div>
+
+<div class="love-line">
+I don't need a perfect life. I just want a life where you're beside me.
+</div>
+
+<div class="love-line">
+Thank you for being my person, my comfort and my happiness.
+</div>
+
+<div class="love-line">
+If I could choose again, I would still choose you. ❤️
+</div>
+
+<div class="love-line">
+Moti, Pudki and Budii... you are precious to me.
+</div>
+
+<div class="love-line">
+I love you more than these little words can ever explain. ❤️
+</div>
+
+<div class="love-line">
+Now scroll all the way down, sweetheart... 💕
+</div>
+
+</div>
+
+<br>
+
+<p>
+❤️ Keep scrolling ❤️
+</p>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 9 -->
+<section class="page" id="page9">
+<div class="container">
+<div class="glass">
+
+<div class="celebrate">
+🎈 🎉 ❤️ 🎊 🎈
+</div>
+
+<div class="final-heart">❤️</div>
+
+<h1>Thank You!</h1>
+
+<h2>Thanks for your feedback, my love.</h2>
+
+<p>
+Every choice you made has been saved in my heart. ❤️
+</p>
+
+<br>
+
+<p>
+<b>
+Moti... Pudki... Budii...
+</b>
+</p>
+
+<p>
+I love you so much. ❤️
+</p>
+
+<br>
+
+<input
+id="loverName"
+type="text"
+placeholder="Type your lover's name ❤️"
+autocomplete="off"
+>
+
+<button class="btn" onclick="submitOrder()">
+Submit My Love ❤️
+</button>
+
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 10 -->
+<section class="page" id="page10">
+<div class="container">
+<div class="glass">
+
+<div class="celebrate">
+🎈 🎉 ❤️ 🎊 🎈
+</div>
+
+<div class="final-heart">💖</div>
+
+<h1>Order Submitted!</h1>
+
+<p id="finalMessage"></p>
+
+<br>
+
+<p>
+Your order is now ready for your husband. ❤️
+</p>
+
+<br>
+
+<div class="badge">
+❤️ Made with Love
+</div>
+
+<div class="badge">
+💌 For My Wife
+</div>
+
+<br><br>
+
+<p>
+Send your complete surprise order to:
+</p>
+
+<p>
+<b>rupeshsharma4580@gmail.com</b>
+</p>
+
+<button class="btn" onclick="sendEmail()">
+💌 Mail My Order
+</button>
+
+<p class="small">
+Clicking the button opens your Gmail/mail application
+with the complete order prepared.
+</p>
+
+</div>
+</div>
+</section>
+
+
+<script>
+
+let order = {
+    activity:"",
+    date:"",
+    place:"",
+    destination:"",
+    food:"",
+    time:"",
+    lover:""
+};
+
+
+/* PAGE SYSTEM */
+function nextPage(number){
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page"+number).classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* ACTIVITY */
+function selectActivity(activity){
+
+    order.activity = activity;
+
+    document.getElementById("activityText").innerText = activity;
+
+    nextPage(3);
+}
+
+
+/* DATE */
+function selectDate(date){
+
+    order.date = date;
+
+    if(order.activity === "Travel"){
+        nextPage(5);
+    }
+    else{
+        showPlaces();
+        nextPage(4);
+    }
+}
+
+
+/* PLACE OPTIONS */
+function showPlaces(){
+
+    let title = document.getElementById("placeTitle");
+    let box = document.getElementById("placeOptions");
+
+    box.innerHTML = "";
+
+    if(order.activity === "Visiting temple"){
+
+        title.innerText = "Which temple should we visit? 🛕❤️";
+
+        let places = [
+            "Pashupatinath",
+            "Swayambhunath",
+            "Khadrakali",
+            "Boudha",
+            "Sanga"
+        ];
+
+        places.forEach(place=>{
+            addPlaceButton(place);
+        });
+
+    }
+
+    else if(order.activity === "Dating with me"){
+
+        title.innerText = "Where should our date be? ❤️";
+
+        let places = [
+            "Pharping",
+            "Godawari"
+        ];
+
+        places.forEach(place=>{
+            addPlaceButton(place);
+        });
+
+    }
+
+    else if(order.activity === "Watching a film"){
+
+        title.innerText = "Where should we watch our film? 🎬❤️";
+
+        let places = [
+            "QFX Cinema Hall",
+            "Civil Mall",
+            "BKT Cinemall"
+        ];
+
+        places.forEach(place=>{
+            addPlaceButton(place);
+        });
+    }
+}
+
+
+function addPlaceButton(place){
+
+    let box = document.getElementById("placeOptions");
+
+    let button = document.createElement("button");
+
+    button.className = "option";
+
+    button.innerText = place;
+
+    button.onclick = function(){
+
+        order.place = place;
+
+        nextPage(6);
+    };
+
+    box.appendChild(button);
+}
+
+
+/* TRAVEL */
+function chooseDestination(destination){
+
+    order.destination = destination;
+
+    nextPage(6);
+}
+
+
+/* FOOD */
+function selectFood(food){
+
+    order.food = food;
+
+    nextPage(7);
+}
+
+
+/* TIME */
+function selectTime(time){
+
+    order.time = time;
+
+    nextPage(8);
+
+    setupScrollTrigger();
+}
+
+
+/* SCROLL TO FINAL PAGE */
+function setupScrollTrigger(){
+
+    const box = document.getElementById("loveBox");
+
+    let triggered = false;
+
+    box.addEventListener("scroll",function(){
+
+        if(
+            box.scrollTop + box.clientHeight >=
+            box.scrollHeight - 15
+            && !triggered
+        ){
+
+            triggered = true;
+
+            setTimeout(()=>{
+                nextPage(9);
+                createBalloons();
+            },700);
+        }
+    });
+}
+
+
+/* FINAL SUBMIT */
+function submitOrder(){
+
+    const name =
+        document.getElementById("loverName").value.trim();
+
+    if(!name){
+
+        alert("Please type your lover's name first ❤️");
+
+        return;
+    }
+
+    order.lover = name;
+
+    document.getElementById("finalMessage").innerHTML =
+    "Dear <b>"+escapeHTML(name)+"</b>,<br><br>" +
+    "your beautiful choices have been received. ❤️";
+
+    nextPage(10);
+
+    createBalloons();
+    createHearts(20);
+}
+
+
+/* EMAIL */
+function sendEmail(){
+
+    const subject =
+        encodeURIComponent(
+            "❤️ Surprise Date Order From My Wife"
+        );
+
+    let body =
+
+`❤️ MY LOVE SURPRISE ORDER ❤️
+
+Lover's Name:
+${order.lover}
+
+Activity:
+${order.activity}
+
+Date:
+${order.date}
+
+Place:
+${order.place || "Not applicable"}
+
+Travel Destination / Route:
+${order.destination || "Not applicable"}
+
+Food:
+${order.food}
+
+Time:
+${order.time}
+
+----------------------------
+
+Message:
+
+Moti, Pudki and Budii,
+I love you so much. ❤️
+
+Thank you for choosing me.
+I will always choose you too.
+
+❤️❤️❤️`;
+
+    const mailto =
+        "mailto:rupeshsharma4580@gmail.com" +
+        "?subject=" + subject +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+}
+
+
+/* SECURITY FOR DISPLAYED NAME */
+function escapeHTML(text){
+
+    return text
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+
+/* FLOATING HEARTS */
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = [
+        "❤️","💗","💕","💖","💘","💓","💞"
+    ];
+
+    heart.innerText =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left =
+        Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (18 + Math.random()*35) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random()*7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },12000);
+}
+
+
+function createHearts(amount=8){
+
+    for(let i=0;i<amount;i++){
+
+        setTimeout(()=>{
+            createHeart();
+        },i*120);
+    }
+}
+
+setInterval(createHeart,700);
+
+
+/* BALLOONS */
+function createBalloons(){
+
+    const symbols = [
+        "🎈","🎈","💗","🎉","❤️"
+    ];
+
+    for(let i=0;i<15;i++){
+
+        setTimeout(()=>{
+
+            const balloon =
+                document.createElement("div");
+
+            balloon.className = "balloon";
+
+            balloon.innerText =
+                symbols[
+                    Math.floor(
+                        Math.random()*symbols.length
+                    )
+                ];
+
+            balloon.style.left =
+                Math.random()*100+"vw";
+
+            balloon.style.animationDuration =
+                (5+Math.random()*5)+"s";
+
+            document.body.appendChild(balloon);
+
+            setTimeout(()=>{
+                balloon.remove();
+            },10000);
+
+        },i*300);
+    }
+}
+
+
+/* INITIAL EFFECT */
+createHearts(15);
+
+</script>
+
+</body>
+</html>
